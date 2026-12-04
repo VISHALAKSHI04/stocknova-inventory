@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Suppliers{% endblock %}
+{% block heading %}Supplier module{% endblock %}
+{% block content %}
+<div class="page-head"><div><h2>Suppliers</h2><p>Add | Update | Delete | Search. Suppliers with purchases are deactivated, not deleted.</p></div>
+  <a class="btn btn-gold" href="{% url 'suppliers:add' %}"><i class="bi bi-plus-lg"></i> Add supplier</a></div>
+<div class="panel">
+  <form class="filter-bar" method="get"><input class="form-control" name="q" value="{{ q }}" placeholder="Search supplier, contact, phone, e-mail"><button class="btn btn-dark">Search</button></form>
+  <div class="table-wrap"><table class="table">
+    <thead><tr><th>Supplier</th><th>Contact</th><th>Phone / e-mail</th><th class="num">Purchases</th><th>Status</th><th>Actions</th></tr></thead>
+    <tbody>{% for s in suppliers %}<tr>
+      <td><a href="{% url 'suppliers:detail' s.pk %}"><strong>{{ s.name }}</strong></a><br><small class="text-muted">{{ s.address|truncatechars:48 }}</small></td>
+      <td>{{ s.contact_person|default:"—" }}</td><td>{{ s.phone }}<br><small class="text-muted">{{ s.email }}</small></td>
+      <td class="num">{{ s.purchase_count }}</td>
+      <td><span class="pbadge {% if s.is_active %}ok{% else %}inactive{% endif %}">{% if s.is_active %}Active{% else %}Inactive{% endif %}</span></td>
+      <td><div class="actions">
+        <a class="btn btn-sm btn-ghost" href="{% url 'suppliers:detail' s.pk %}">History</a>
+        <a class="btn btn-sm btn-ghost" href="{% url 'suppliers:edit' s.pk %}"><i class="bi bi-pencil"></i></a>
+        <form method="post" action="{% url 'suppliers:delete' s.pk %}" data-confirm="Delete {{ s.name }}?{% if s.purchase_count %} It has purchases, so it will be deactivated instead.{% endif %}">{% csrf_token %}<button class="btn btn-sm btn-danger-soft"><i class="bi bi-trash"></i></button></form>
+      </div></td></tr>
+    {% empty %}<tr><td colspan="6" class="empty"><i class="bi bi-truck"></i>No suppliers found.</td></tr>{% endfor %}</tbody></table></div>
+</div>
+{% endblock %}

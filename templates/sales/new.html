@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}New sale{% endblock %}
+{% block heading %}Sales module{% endblock %}
+{% block content %}
+<div class="page-head"><div><h2>New sale</h2><p>Search a product — the price is picked automatically. Quantity cannot exceed available stock.</p></div></div>
+<div class="pos-grid">
+  <div class="panel">
+    <form class="filter-bar" method="get"><input class="form-control" style="max-width:none;flex:1" name="q" value="{{ q }}" placeholder="Search product, code or category" autofocus><button class="btn btn-dark">Search</button>{% if q %}<a class="btn btn-ghost" href="{% url 'sales:new' %}">Clear</a>{% endif %}</form>
+    <div class="product-tiles">
+      {% for p in products %}
+      <div class="tile">
+        <div><strong>{{ p.name }}</strong><br><small class="text-muted">{{ p.code }} · {{ p.category }}</small></div>
+        <div class="d-flex justify-content-between align-items-end"><span class="price">₹{{ p.selling_price }}</span><span class="pbadge {{ p.stock_status }}">{{ p.quantity }} left</span></div>
+        <form method="post" action="{% url 'sales:cart_add' %}">{% csrf_token %}
+          <input type="hidden" name="product" value="{{ p.pk }}">
+          <input class="form-control" type="number" name="quantity" value="1" min="1" max="{{ p.quantity }}" required>
+          <button class="btn btn-gold btn-sm flex-fill"><i class="bi bi-plus-lg"></i> Add</button>
+        </form>
+      </div>
+      {% empty %}<div class="empty" style="grid-column:1/-1"><i class="bi bi-search"></i>No available products match your search.</div>{% endfor %}
+    </div>
+  </div>
+
+  <div class="panel cart">
+    <div class="panel-head"><h3><i class="bi bi-bag-check text-warning"></i> Current bill</h3>
+      {% if items %}<form method="post" action="{% url 'sales:cart_clear' %}">{% csrf_token %}<button class="btn btn-sm btn-ghost">Clear</button></form>{% endif %}</div>
+    {% for it in items %}
+      <div class="list-line"><div><strong>{{ it.product.name }}</strong><br><small class="text-muted">{{ it.qty }} × ₹{{ it.product.selling_price }}</small></div>
+        <div class="actions"><strong>₹{{ it.line|floatformat:2 }}</strong>
+          <form method="post" action="{% url 'sales:cart_remove' it.product.pk %}">{% csrf_token %}<button class="btn btn-sm btn-danger-soft" aria-label="Remove"><i class="bi bi-x-lg"></i></button></form></div></div>
+    {% empty %}<div class="empty"><i class="bi bi-cart"></i>No items yet.</div>{% endfor %}
+    {% if items %}
+      <div class="total-row grand"><span>Subtotal</span><span>₹{{ subtotal|floatformat:2 }}</span></div>
+      <a class="btn btn-gold w-100 mt-3" href="{% url 'sales:confirm' %}">Review & confirm <i class="bi bi-arrow-right"></i></a>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

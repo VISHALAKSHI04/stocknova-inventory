@@ -1,0 +1,43 @@
+{% extends "public_base.html" %}
+{% load static %}
+{% block body %}
+<section class="hero">
+  <nav class="public-nav">
+    <a class="brand" href="{% url 'home' %}"><img src="{% static 'images/stocknova-logo.svg' %}" width="44" height="44" alt=""><span><span class="brand-name">STOCKNOVA</span><span class="brand-sub">INVENTORY • LUXE EDITION</span></span></a>
+    <div class="nav-links">
+      {% if user.is_authenticated %}
+        <a class="btn btn-gold" href="{% url 'dashboard' %}">Open dashboard</a>
+      {% else %}
+        <a class="btn btn-ghost" href="{% url 'accounts:register' %}">Request account</a>
+        <a class="btn btn-gold" href="{% url 'accounts:login' %}">Login</a>
+      {% endif %}
+    </div>
+  </nav>
+  <div class="container-fluid"><div class="row align-items-center g-5">
+    <div class="col-lg-7">
+      <div class="kicker">SMART INVENTORY MANAGEMENT</div>
+      <h1>Every shelf, <span class="gold-text">always in view.</span></h1>
+      <p class="lead">StockNova keeps products, suppliers, purchases, sales and reports in one refined workspace — with role-based access for Administrators, Inventory Managers and Staff.</p>
+      <div class="actions mt-4">
+        {% if user.is_authenticated %}<a class="btn btn-gold btn-lg" href="{% url 'dashboard' %}">Go to dashboard</a>
+        {% else %}<a class="btn btn-gold btn-lg" href="{% url 'accounts:login' %}">Login to StockNova</a>
+        <a class="btn btn-ghost btn-lg" href="{% url 'accounts:register' %}">Request an account</a>{% endif %}
+      </div>
+      <div class="feature-grid">
+        <div class="feature"><i class="bi bi-box-seam"></i><h4>Live stock</h4><p>Stock updates the moment you buy or sell.</p></div>
+        <div class="feature"><i class="bi bi-bell"></i><h4>Low-stock alerts</h4><p>Know before a shelf runs empty.</p></div>
+        <div class="feature"><i class="bi bi-receipt"></i><h4>Instant invoices</h4><p>Printable bills with GST & discount.</p></div>
+        <div class="feature"><i class="bi bi-file-earmark-bar-graph"></i><h4>PDF / Excel reports</h4><p>Stock, purchase, sales, low-stock.</p></div>
+      </div>
+    </div>
+    <div class="col-lg-5">
+      <div class="hero-card">
+        <div class="kicker mb-2">ROLE-BASED WORKSPACES</div>
+        <div class="row-item"><span><i class="bi bi-shield-lock text-warning"></i> Administrator</span><span>Users, roles, all modules</span></div>
+        <div class="row-item"><span><i class="bi bi-clipboard-data text-warning"></i> Inventory Manager</span><span>Products, suppliers, purchases, reports</span></div>
+        <div class="row-item"><span><i class="bi bi-person-badge text-warning"></i> Staff</span><span>Sales & product availability</span></div>
+      </div>
+    </div>
+  </div></div>
+</section>
+{% endblock %}

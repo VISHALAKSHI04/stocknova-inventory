@@ -1,0 +1,26 @@
+{% extends "generic_form.html" %}
+{% block after_fields %}
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mt-4 p-3" style="background:#f7f0de;border-radius:12px">
+  <div class="actions">
+    <a class="btn btn-sm btn-ghost" href="{% url 'suppliers:add' %}?next={{ request.path|urlencode }}"><i class="bi bi-plus"></i> New supplier</a>
+    <a class="btn btn-sm btn-ghost" href="{% url 'products:add' %}?next={{ request.path|urlencode }}"><i class="bi bi-plus"></i> New product</a>
+  </div>
+  <div><span class="text-muted">Total cost</span> <strong id="totalCost" style="font:800 20px Manrope">₹0.00</strong></div>
+</div>
+{% if not has_suppliers %}<div class="alert alert-warning mt-3 mb-0">No active supplier yet — add one first.</div>{% endif %}
+{% endblock %}
+{% block form_js %}
+{{ product_costs|json_script:"product-costs" }}
+<script>
+(function () {
+  var costs = JSON.parse(document.getElementById('product-costs').textContent);
+  var product = document.getElementById('id_product'), qty = document.getElementById('id_quantity'), cost = document.getElementById('id_unit_cost');
+  var total = document.getElementById('totalCost');
+  function calc() { var t = (parseFloat(qty.value) || 0) * (parseFloat(cost.value) || 0); total.textContent = '₹' + t.toFixed(2); }
+  product.addEventListener('change', function () { if (costs[product.value] && !cost.value) cost.value = costs[product.value]; calc(); });
+  [qty, cost].forEach(function (el) { el.addEventListener('input', calc); });
+  if (product.value && costs[product.value] && !cost.value) cost.value = costs[product.value];
+  calc();
+})();
+</script>
+{% endblock %}
