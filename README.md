@@ -19,13 +19,6 @@ python manage.py runserver
 ```
 Open http://127.0.0.1:8000/
 
-## Demo logins (created by `seed_demo` — change them!)
-| Role | Username | Password |
-|------|----------|----------|
-| Administrator | admin | Admin@12345 |
-| Inventory Manager | manager | Manager@12345 |
-| Staff | staff | Staff@12345 |
-
 No demo data? Run `python manage.py createsuperuser` — superusers are treated as Administrators.
 
 ## Flowchart → feature map
