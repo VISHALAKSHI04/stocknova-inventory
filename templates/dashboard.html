@@ -1,218 +1,85 @@
 {% extends "base.html" %}
 {% block title %}Dashboard{% endblock %}
-{% block heading %}{% if role == "Admin" %}Admin dashboard{% elif role == "Manager" %}Inventory manager dashboard{% else
-%}Staff dashboard{% endif %}{% endblock %}
+{% block heading %}{% if role == "Admin" %}Admin dashboard{% elif role == "Manager" %}Inventory manager dashboard{% else %}Staff dashboard{% endif %}{% endblock %}
 {% block content %}
 
 <div class="role-hero">
   <div>
     <div class="kicker">{{ role|upper }}</div>
     <h2>Hello, {{ request.user.get_full_name|default:request.user.username }}</h2>
-    <p>{% if role == "Admin" %}Users, roles and full access to every module.{% elif role == "Manager" %}Products,
-      suppliers, purchases, sales and reports.{% else %}Create sales and check product availability.{% endif %}</p>
+    <p>{% if role == "Admin" %}Users, roles and full access to every module.{% elif role == "Manager" %}Products, suppliers, purchases, sales and reports.{% else %}Create sales and check product availability.{% endif %}</p>
   </div>
   <div class="actions">
     <a class="btn btn-gold" href="{% url 'sales:new' %}"><i class="bi bi-cart-plus"></i> New sale</a>
-    {% if can_manage %}<a class="btn btn-ghost" href="{% url 'purchases:add' %}"><i class="bi bi-bag-plus"></i> Record
-      purchase</a>{% endif %}
+    {% if can_manage %}<a class="btn btn-ghost" href="{% url 'purchases:add' %}"><i class="bi bi-bag-plus"></i> Record purchase</a>{% endif %}
   </div>
 </div>
 
 {% if low_products %}
 <div class="alert alert-warning d-flex justify-content-between align-items-center flex-wrap gap-2">
-  <span><i class="bi bi-exclamation-triangle-fill"></i> <strong>Low-stock alert:</strong> {{ low_stock_count }}
-    product(s) are at or below the minimum level.</span>
+  <span><i class="bi bi-exclamation-triangle-fill"></i> <strong>Low-stock alert:</strong> {{ low_stock_count }} product(s) are at or below the minimum level.</span>
   <a class="btn btn-sm btn-ghost" href="{% url 'products:list' %}?status=low">View items</a>
 </div>
 {% endif %}
 
 <div class="row g-3 mb-4">
   {% if role == "Staff" %}
-  <div class="col-6 col-xl-3">
-    <div class="stat">
-      <div class="ico"><i class="bi bi-receipt"></i></div>
-      <div class="label">My sales today</div>
-      <div class="value">{{ my_sales_today }}</div>
-    </div>
-  </div>
-  <div class="col-6 col-xl-3">
-    <div class="stat">
-      <div class="ico"><i class="bi bi-currency-rupee"></i></div>
-      <div class="label">My sales amount today</div>
-      <div class="value">₹{{ my_total_today|floatformat:2 }}</div>
-    </div>
-  </div>
-  <div class="col-6 col-xl-3">
-    <div class="stat">
-      <div class="ico"><i class="bi bi-box-seam"></i></div>
-      <div class="label">Products</div>
-      <div class="value">{{ total_products }}</div>
-    </div>
-  </div>
-  <div class="col-6 col-xl-3">
-    <div class="stat warn">
-      <div class="ico"><i class="bi bi-exclamation-triangle"></i></div>
-      <div class="label">Low stock items</div>
-      <div class="value">{{ low_stock_count }}</div>
-    </div>
-  </div>
+    <div class="col-6 col-xl-3"><div class="stat"><div class="ico"><i class="bi bi-receipt"></i></div><div class="label">My sales today</div><div class="value">{{ my_sales_today }}</div></div></div>
+    <div class="col-6 col-xl-3"><div class="stat"><div class="ico"><i class="bi bi-currency-rupee"></i></div><div class="label">My sales amount today</div><div class="value">₹{{ my_total_today|floatformat:2 }}</div></div></div>
+    <div class="col-6 col-xl-3"><div class="stat"><div class="ico"><i class="bi bi-box-seam"></i></div><div class="label">Products</div><div class="value">{{ total_products }}</div></div></div>
+    <div class="col-6 col-xl-3"><div class="stat warn"><div class="ico"><i class="bi bi-exclamation-triangle"></i></div><div class="label">Low stock items</div><div class="value">{{ low_stock_count }}</div></div></div>
   {% else %}
-  <div class="col-6 col-xl-3">
-    <div class="stat">
-      <div class="ico"><i class="bi bi-currency-rupee"></i></div>
-      <div class="label">Sales today</div>
-      <div class="value">₹{{ sales_today|floatformat:2 }}</div>
-      <div class="note">{{ sales_count_today }} bill(s)</div>
-    </div>
-  </div>
-  <div class="col-6 col-xl-3">
-    <div class="stat">
-      <div class="ico"><i class="bi bi-bag-check"></i></div>
-      <div class="label">Purchases today</div>
-      <div class="value">₹{{ purchases_today|floatformat:2 }}</div>
-    </div>
-  </div>
-  <div class="col-6 col-xl-3">
-    <div class="stat">
-      <div class="ico"><i class="bi bi-boxes"></i></div>
-      <div class="label">Stock value (at cost)</div>
-      <div class="value">₹{{ stock_value|floatformat:0 }}</div>
-      <div class="note">{{ stock_units }} units · {{ total_products }} products</div>
-    </div>
-  </div>
-  <div class="col-6 col-xl-3">
-    <div class="stat warn">
-      <div class="ico"><i class="bi bi-exclamation-triangle"></i></div>
-      <div class="label">Low stock items</div>
-      <div class="value">{{ low_stock_count }}</div>
-      <div class="note">{{ total_suppliers }} active suppliers</div>
-    </div>
-  </div>
+    <div class="col-6 col-xl-3"><div class="stat"><div class="ico"><i class="bi bi-currency-rupee"></i></div><div class="label">Sales today</div><div class="value">₹{{ sales_today|floatformat:2 }}</div><div class="note">{{ sales_count_today }} bill(s)</div></div></div>
+    <div class="col-6 col-xl-3"><div class="stat"><div class="ico"><i class="bi bi-bag-check"></i></div><div class="label">Purchases today</div><div class="value">₹{{ purchases_today|floatformat:2 }}</div></div></div>
+    <div class="col-6 col-xl-3"><div class="stat"><div class="ico"><i class="bi bi-boxes"></i></div><div class="label">Stock value (at cost)</div><div class="value">₹{{ stock_value|floatformat:0 }}</div><div class="note">{{ stock_units }} units · {{ total_products }} products</div></div></div>
+    <div class="col-6 col-xl-3"><div class="stat warn"><div class="ico"><i class="bi bi-exclamation-triangle"></i></div><div class="label">Low stock items</div><div class="value">{{ low_stock_count }}</div><div class="note">{{ total_suppliers }} active suppliers</div></div></div>
   {% endif %}
 </div>
 
 {% if role == "Admin" %}
 <div class="row g-3 mb-1">
-  <div class="col-lg-6">
-    <div class="panel">
-      <div class="panel-head">
-        <h3><i class="bi bi-person-plus text-warning"></i> Account requests</h3><a
-          href="{% url 'accounts:user_list' %}?status=Pending" class="btn btn-sm btn-ghost">Manage users</a>
-      </div>
-      {% for p in pending_users %}
-      <div class="list-line">
-        <div><strong>{{ p.user.username }}</strong> <span class="text-muted">· {{ p.user.first_name }}</span><br><small
-            class="text-muted">wants {{ p.get_role_display }}</small></div>
-        <form method="post" action="{% url 'accounts:user_status' p.user.pk 'approve' %}">{% csrf_token %}<button
-            class="btn btn-sm btn-gold">Approve</button></form>
-      </div>
-      {% empty %}<div class="empty"><i class="bi bi-check2-circle"></i>No pending requests. {{ active_users }} active
-        users.</div>{% endfor %}
-    </div>
-  </div>
-  <div class="col-lg-6">
-    <div class="panel">
-      <div class="panel-head">
-        <h3><i class="bi bi-clock-history text-warning"></i> Recent activity</h3><a
-          href="{% url 'accounts:activity_log' %}" class="btn btn-sm btn-ghost">Full log</a>
-      </div>
-      {% for a in recent_activity %}<div class="list-line"><span><strong>{{ a.username }}</strong> {{ a.action
-          }}</span><small class="text-muted">{{ a.created_at|date:"d M, H:i" }}</small></div>{% empty %}<div
-        class="empty">No activity yet.</div>{% endfor %}
-    </div>
-  </div>
+  <div class="col-lg-6"><div class="panel">
+    <div class="panel-head"><h3><i class="bi bi-person-plus text-warning"></i> Account requests</h3><a href="{% url 'accounts:user_list' %}?status=Pending" class="btn btn-sm btn-ghost">Manage users</a></div>
+    {% for p in pending_users %}
+      <div class="list-line"><div><strong>{{ p.user.username }}</strong> <span class="text-muted">· {{ p.user.first_name }}</span><br><small class="text-muted">wants {{ p.get_role_display }}</small></div>
+        <form method="post" action="{% url 'accounts:user_status' p.user.pk 'approve' %}">{% csrf_token %}<button class="btn btn-sm btn-gold">Approve</button></form></div>
+    {% empty %}<div class="empty"><i class="bi bi-check2-circle"></i>No pending requests. {{ active_users }} active users.</div>{% endfor %}
+  </div></div>
+  <div class="col-lg-6"><div class="panel">
+    <div class="panel-head"><h3><i class="bi bi-clock-history text-warning"></i> Recent activity</h3><a href="{% url 'accounts:activity_log' %}" class="btn btn-sm btn-ghost">Full log</a></div>
+    {% for a in recent_activity %}<div class="list-line"><span><strong>{{ a.username }}</strong> {{ a.action }}</span><small class="text-muted">{{ a.created_at|date:"d M, H:i" }}</small></div>{% empty %}<div class="empty">No activity yet.</div>{% endfor %}
+  </div></div>
 </div>
 {% endif %}
 
 {% if role != "Staff" %}
 <div class="row g-3">
-  <div class="col-lg-8">
-    <div class="panel">
-      <div class="panel-head">
-        <h3>Sales vs purchases · last 7 days</h3>
-      </div>
-      <div class="chart-box"><canvas id="trendChart"></canvas></div>
-    </div>
-  </div>
-  <div class="col-lg-4">
-    <div class="panel">
-      <div class="panel-head">
-        <h3>Products by category</h3>
-      </div>
-      <div class="chart-box"><canvas id="catChart"></canvas></div>
-    </div>
-  </div>
+  <div class="col-lg-8"><div class="panel"><div class="panel-head"><h3>Sales vs purchases · last 7 days</h3></div><div class="chart-box"><canvas id="trendChart"></canvas></div></div></div>
+  <div class="col-lg-4"><div class="panel"><div class="panel-head"><h3>Products by category</h3></div><div class="chart-box"><canvas id="catChart"></canvas></div></div></div>
 </div>
 {% endif %}
 
 <div class="row g-3">
-  <div class="col-lg-6">
-    <div class="panel flush">
-      <div class="p-3 pb-2 panel-head mb-0">
-        <h3>{% if role == "Staff" %}Available products{% else %}Low stock watch{% endif %}</h3>
-      </div>
-      <div class="table-wrap">
-        <table class="table">
-          <thead>
-            <tr>
-              <th>Product</th>
-              <th class="num">Qty</th>
-              <th class="num">Min</th>{% if can_manage and role != "Staff" %}<th></th>{% endif %}
-            </tr>
-          </thead>
-          <tbody>
-            {% if role == "Staff" %}
-            {% for p in available_products %}<tr>
-              <td>{{ p.name }}<br><small class="text-muted">{{ p.code }}</small></td>
-              <td class="num"><span class="pbadge {{ p.stock_status }}">{{ p.quantity }}</span></td>
-              <td class="num">{{ p.minimum_stock }}</td>
-            </tr>{% empty %}<tr>
-              <td colspan="3" class="empty">No products in stock.</td>
-            </tr>{% endfor %}
-            {% else %}
-            {% for p in low_products %}<tr class="row-{{ p.stock_status }}">
-              <td>{{ p.name }}<br><small class="text-muted">{{ p.code }}</small></td>
-              <td class="num"><span class="pbadge {{ p.stock_status }}">{{ p.quantity }}</span></td>
-              <td class="num">{{ p.minimum_stock }}</td>
-              <td class="num"><a class="btn btn-sm btn-ghost"
-                  href="{% url 'purchases:add' %}?product={{ p.pk }}">Reorder</a></td>
-            </tr>{% empty %}<tr>
-              <td colspan="4" class="empty"><i class="bi bi-check2-circle"></i>All products are above minimum level.
-              </td>
-            </tr>{% endfor %}
-            {% endif %}
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </div>
-  <div class="col-lg-6">
-    <div class="panel flush">
-      <div class="p-3 pb-2 panel-head mb-0">
-        <h3>{% if role == "Staff" %}My recent sales{% else %}Recent sales{% endif %}</h3><a class="btn btn-sm btn-ghost"
-          href="{% url 'sales:list' %}">All sales</a>
-      </div>
-      <div class="table-wrap">
-        <table class="table">
-          <thead>
-            <tr>
-              <th>Invoice</th>
-              <th>Customer</th>
-              <th class="num">Total</th>
-            </tr>
-          </thead>
-          <tbody>{% for s in recent_sales %}<tr>
-              <td><a href="{% url 'sales:invoice' s.pk %}">{{ s.invoice_no }}</a><br><small class="text-muted">{{
-                  s.created_at|date:"d M, H:i" }}</small></td>
-              <td>{{ s.customer_name }}</td>
-              <td class="num">₹{{ s.total_amount|floatformat:2 }}</td>
-            </tr>{% empty %}<tr>
-              <td colspan="3" class="empty">No sales yet.</td>
-            </tr>{% endfor %}</tbody>
-        </table>
-      </div>
-    </div>
-  </div>
+  <div class="col-lg-6"><div class="panel flush">
+    <div class="p-3 pb-2 panel-head mb-0"><h3>{% if role == "Staff" %}Available products{% else %}Low stock watch{% endif %}</h3></div>
+    <div class="table-wrap"><table class="table">
+      <thead><tr><th>Product</th><th class="num">Qty</th><th class="num">Min</th>{% if can_manage and role != "Staff" %}<th></th>{% endif %}</tr></thead>
+      <tbody>
+      {% if role == "Staff" %}
+        {% for p in available_products %}<tr><td>{{ p.name }}<br><small class="text-muted">{{ p.code }}</small></td><td class="num"><span class="pbadge {{ p.stock_status }}">{{ p.quantity }}</span></td><td class="num">{{ p.minimum_stock }}</td></tr>{% empty %}<tr><td colspan="3" class="empty">No products in stock.</td></tr>{% endfor %}
+      {% else %}
+        {% for p in low_products %}<tr class="row-{{ p.stock_status }}"><td>{{ p.name }}<br><small class="text-muted">{{ p.code }}</small></td><td class="num"><span class="pbadge {{ p.stock_status }}">{{ p.quantity }}</span></td><td class="num">{{ p.minimum_stock }}</td>
+          <td class="num"><a class="btn btn-sm btn-ghost" href="{% url 'purchases:add' %}?product={{ p.pk }}">Reorder</a></td></tr>{% empty %}<tr><td colspan="4" class="empty"><i class="bi bi-check2-circle"></i>All products are above minimum level.</td></tr>{% endfor %}
+      {% endif %}
+      </tbody></table></div>
+  </div></div>
+  <div class="col-lg-6"><div class="panel flush">
+    <div class="p-3 pb-2 panel-head mb-0"><h3>{% if role == "Staff" %}My recent sales{% else %}Recent sales{% endif %}</h3><a class="btn btn-sm btn-ghost" href="{% url 'sales:list' %}">All sales</a></div>
+    <div class="table-wrap"><table class="table">
+      <thead><tr><th>Invoice</th><th>Customer</th><th class="num">Total</th></tr></thead>
+      <tbody>{% for s in recent_sales %}<tr><td><a href="{% url 'sales:invoice' s.pk %}">{{ s.invoice_no }}</a><br><small class="text-muted">{{ s.created_at|date:"d M, H:i" }}</small></td><td>{{ s.customer_name }}</td><td class="num">₹{{ s.total_amount|floatformat:2 }}</td></tr>{% empty %}<tr><td colspan="3" class="empty">No sales yet.</td></tr>{% endfor %}</tbody>
+    </table></div>
+  </div></div>
 </div>
 {% endblock %}
 
@@ -221,25 +88,23 @@
 {{ chart|json_script:"chart-data" }}
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
 <script>
-  (function () {
-    var d = JSON.parse(document.getElementById('chart-data').textContent);
-    var gold = '#c9a45c', ink = '#1d1913';
-    new Chart(document.getElementById('trendChart'), {
-      type: 'line',
-      data: {
-        labels: d.labels, datasets: [
-          { label: 'Sales (₹)', data: d.sales, borderColor: gold, backgroundColor: 'rgba(201,164,92,.18)', fill: true, tension: .35, borderWidth: 3, pointRadius: 3 },
-          { label: 'Purchases (₹)', data: d.purchases, borderColor: ink, backgroundColor: 'rgba(29,25,19,.05)', tension: .35, borderWidth: 2, pointRadius: 3 }
-        ]
-      },
-      options: { maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } }, scales: { y: { beginAtZero: true, grid: { color: '#f0ebdf' } }, x: { grid: { display: false } } } }
-    });
-    new Chart(document.getElementById('catChart'), {
-      type: 'doughnut',
-      data: { labels: d.cat_labels, datasets: [{ data: d.cat_values, backgroundColor: ['#c9a45c', '#1d1913', '#e6c98a', '#7d6a3f', '#a8832f', '#4b4130', '#f1dfb4', '#9a8f78'], borderWidth: 2, borderColor: '#fff' }] },
-      options: { maintainAspectRatio: false, cutout: '62%', plugins: { legend: { position: 'bottom' } } }
-    });
-  })();
+(function () {
+  var d = JSON.parse(document.getElementById('chart-data').textContent);
+  var gold = '#c9a45c', ink = '#1d1913';
+  new Chart(document.getElementById('trendChart'), {
+    type: 'line',
+    data: { labels: d.labels, datasets: [
+      { label: 'Sales (₹)', data: d.sales, borderColor: gold, backgroundColor: 'rgba(201,164,92,.18)', fill: true, tension: .35, borderWidth: 3, pointRadius: 3 },
+      { label: 'Purchases (₹)', data: d.purchases, borderColor: ink, backgroundColor: 'rgba(29,25,19,.05)', tension: .35, borderWidth: 2, pointRadius: 3 }
+    ]},
+    options: { maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } }, scales: { y: { beginAtZero: true, grid: { color: '#f0ebdf' } }, x: { grid: { display: false } } } }
+  });
+  new Chart(document.getElementById('catChart'), {
+    type: 'doughnut',
+    data: { labels: d.cat_labels, datasets: [{ data: d.cat_values, backgroundColor: ['#c9a45c','#1d1913','#e6c98a','#7d6a3f','#a8832f','#4b4130','#f1dfb4','#9a8f78'], borderWidth: 2, borderColor: '#fff' }] },
+    options: { maintainAspectRatio: false, cutout: '62%', plugins: { legend: { position: 'bottom' } } }
+  });
+})();
 </script>
 {% endif %}
 {% endblock %}
